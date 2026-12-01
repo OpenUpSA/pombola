@@ -4,6 +4,8 @@ ENV PYTHONUNBUFFERED 1
 ENV COUNTRY_APP=south_africa
 
 RUN echo "deb http://deb.debian.org/debian bullseye main" > /etc/apt/sources.list.d/bullseye.list && \
+    curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/keyrings/pgdg.asc && \
+    echo "deb [signed-by=/usr/share/keyrings/pgdg.asc] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main" > /etc/apt/sources.list.d/pgdg.list && \
     rm -rf /var/lib/apt/lists/* && \
     apt-get update && \
     apt-get install -y antiword \
@@ -21,7 +23,7 @@ RUN echo "deb http://deb.debian.org/debian bullseye main" > /etc/apt/sources.lis
             ruby2.7-dev \
             yui-compressor \
             zlib1g-dev \
-            postgresql-client \
+            postgresql-client-17 \
             awscli \
             wget && \
     ln -sf /usr/bin/ruby2.7 /usr/bin/ruby && \
