@@ -1,5 +1,4 @@
 import sys
-import slumber
 import json
 import datetime
 from collections import defaultdict
@@ -230,6 +229,7 @@ def create_organisations(popit, primary_id_scheme, base_url):
     is a slug for an organisation in Pombola, and the value is the
     corresponding ID for the organization in PopIt.
     """
+    import slumber
 
     for organization in get_organizations(primary_id_scheme, base_url):
         print("creating the organisation:", organization['name'], file=sys.stderr)
@@ -370,6 +370,7 @@ def get_popolo_data(primary_id_scheme, base_url, inline_memberships=True):
     return result
 
 def create_people(popit, primary_id_scheme, base_url):
+    import slumber
     data = get_people(primary_id_scheme, base_url, inline_memberships=False)
     for singular in ('person', 'membership'):
         collection = singular + 's'
