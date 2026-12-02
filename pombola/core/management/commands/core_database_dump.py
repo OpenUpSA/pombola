@@ -51,7 +51,16 @@ class Command(BaseCommand):
             'writeinpublic_configuration',
             'za_hansard_sourceparsinglog',
             'za_hansard_questionparsingerror',
-            'constance_config'
+            'constance_config',
+            # Leftover task queue state from the old django-celery package:
+            'celery_taskmeta',
+            'celery_tasksetmeta',
+            'djcelery_crontabschedule',
+            'djcelery_intervalschedule',
+            'djcelery_periodictask',
+            'djcelery_periodictasks',
+            'djcelery_taskstate',
+            'djcelery_workerstate',
         ])
         tables_to_dump = [
             t for t in tables if t not in tables_to_ignore
@@ -94,6 +103,7 @@ class Command(BaseCommand):
             'instances_instance',
             'instances_instance_users',
             'mapit_area',
+            'mapit_area_countries',
             'mapit_code',
             'mapit_codetype',
             'mapit_country',
